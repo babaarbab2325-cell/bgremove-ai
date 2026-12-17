@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BG Remove AI - Remove Backgrounds Instantly With AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff;color:#111;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px}
+.logo{font-size:22px;font-weight:bold}
+.logo span{background:#7c3aed;color:#fff;padding:5px 10px;border-radius:10px}
+h1{font-size:38px;line-height:1.2;margin:30px 15px 10px}
+p{color:#555;margin:0 20px 20px;font-size:16px}
+.upload{background:#f1f5f9;border:2px dashed #ddd;border-radius:20px;padding:40px 20px;max-width:450px;margin:auto}
+label{background:#4f46e5;color:#fff;padding:15px 25px;border-radius:12px;cursor:pointer;display:inline-block;font-weight:bold;font-size:17px}
+input{display:none}
+img{max-width:100%;border-radius:15px;margin-top:20px;display:none}
+button{background:#22c55e;border:none;color:#fff;padding:12px 25px;border-radius:12px;margin-top:15px;font-weight:bold;cursor:pointer;display:none}
+#status{margin-top:15px;color:#d97706;font-weight:bold}
+.ad{background:#f8fafc;border:1px solid #eee;padding:15px;margin:20px auto;max-width:450px;font-size:13px;color:#888;border-radius:10px}
+.features{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:20px}
+.features div{background:#f1f5f9;padding:15px;border-radius:15px;width:140px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="logo"><span>B</span> BG Remove AI</div><div>☰</div></header>
+<p>Home > Tools > Background Remover</p>
+<h1>Remove<br>backgrounds<br>instantly with AI</h1>
+<p>The fastest way to go from photo to clean photo. No photoshoot, no wait.</p>
+<div class="upload">
+<label for="file">🖼️ Start from a photo</label>
+<input type="file" id="file" accept="image/*">
+<p style="margin-top:15px;color:#777">Or drop an image here</p>
+<p id="status"></p>
+<img id="out">
+<br>
+<button id="dl">⬇️ Download Karo</button>
+</div>
+<div class="ad">📢 ADVERTISEMENT - Yahan AdSense ka Ad Ayega<br><!-- Apna AdSense Code Yahan Paste Karna --></div>
+<div class="features">
+<div>⚡ Fast AI<br>2 Second me</div>
+<div>💯 100% Free<br>No Watermark</div>
+<div>📱 Mobile Friendly</div>
+</div>
+<div class="ad">📢 ADVERTISEMENT - Yahan Dusra Ad Ayega</div>
+<script type="module">
+import { removeBackground } from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
+const file=document.getElementById('file');
+const out=document.getElementById('out');
+const dl=document.getElementById('dl');
+const status=document.getElementById('status');
+file.onchange=async()=>{
+  const f=file.files[0]; if(!f) return;
+  status.textContent="⏳ Background remove ho raha hai...";
+  out.style.display='none'; dl.style.display='none';
+  try{
+    const blob=await removeBackground(f);
+    const url=URL.createObjectURL(blob);
+    out.src=url; out.style.display='block';
+    dl.style.display='inline-block';
+    status.textContent="✅ Ho gaya! Ab download karo";
+    dl.onclick=()=>{const a=document.createElement('a');a.href=url;a.download='bg-removed.png';a.click();}
+  }catch(e){ status.textContent="❌ Error, dobara try karo"; }
+}
+</script>
+</body>
+</html>
